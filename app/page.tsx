@@ -1,15 +1,9 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  Globe,
-  Layers,
-  ShoppingBag,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import AnimatedSection from "@/components/AnimatedSection";
+import ServicesGrid, { type ServiceItem } from "@/components/ServicesGrid";
+import PackagesGrid, { type PackageItem } from "@/components/PackagesGrid";
 
 const stack = [
   "Next.js",
@@ -26,12 +20,12 @@ const stack = [
   "Vercel Edge",
 ];
 
-const services = [
+const services: ServiceItem[] = [
   {
     code: "SVC_01",
     title: "Business Websites",
     desc: "Fast, conversion-focused websites engineered around your brand, positioning, and sales pipeline—never recycled templates.",
-    icon: Globe,
+    iconName: "globe",
     tags: ["Custom Design", "95+ Lighthouse", "Technical SEO"],
     span: "md:col-span-7",
   },
@@ -39,7 +33,7 @@ const services = [
     code: "SVC_02",
     title: "E-commerce Stores",
     desc: "High-converting storefronts with custom product catalogues, frictionless checkout, and automated order flows.",
-    icon: ShoppingBag,
+    iconName: "shopping-bag",
     tags: ["Stripe / Shopify", "Cart & Checkout", "Inventory Sync"],
     span: "md:col-span-5",
   },
@@ -47,7 +41,7 @@ const services = [
     code: "SVC_03",
     title: "Web Applications",
     desc: "Bespoke dashboards, client portals, SaaS MVPs, and internal tools architected for reliability and scale.",
-    icon: Layers,
+    iconName: "layers",
     tags: ["Auth & Roles", "API Integrations", "Realtime Data"],
     span: "md:col-span-5",
   },
@@ -55,13 +49,13 @@ const services = [
     code: "SVC_04",
     title: "Landing Pages",
     desc: "Sharp, single-focus launch pages engineered to validate products, run paid campaigns, and maximize lead conversion.",
-    icon: Zap,
+    iconName: "zap",
     tags: ["Rapid Turnaround", "Analytics Ready", "A/B Testable"],
     span: "md:col-span-7",
   },
 ];
 
-const packages = [
+const packages: PackageItem[] = [
   {
     code: "Starter Plan",
     name: "Starter",
@@ -123,6 +117,37 @@ const packages = [
     ],
     cta: "Get Started",
     highlight: true,
+  },
+  {
+    code: "Growth Plan",
+    name: "Premium",
+    priceMain: "$4,800",
+    priceSuffix: "from",
+    target: "Best for scaling brands & high-growth teams",
+    features: [
+      {
+        label: "Unlimited bespoke sections & pages",
+        desc: "Scalable multi-page architecture tailored to complex funnels, products, and landing pages.",
+      },
+      {
+        label: "Interactive motion & 3D accents",
+        desc: "Smooth micro-interactions, custom transitions, and interactive visual highlights.",
+      },
+      {
+        label: "CRM, booking & automation hooks",
+        desc: "Direct integrations with HubSpot, calendars, email workflows, and third-party APIs.",
+      },
+      {
+        label: "Conversion & speed audit tuning",
+        desc: "Fine-tuned Core Web Vitals, schema markup, and event tracking for measurable growth.",
+      },
+      {
+        label: "90 days priority engineering care",
+        desc: "Ongoing feature tweaks, performance checks, and direct senior developer turnaround.",
+      },
+    ],
+    cta: "Get Started",
+    highlight: false,
   },
   {
     code: "Custom Plan",
@@ -229,14 +254,14 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-x-clip">
       {/* ================= ARCHITECTURAL BENTO HERO ================= */}
       <HeroSection />
 
       {/* ================= TECH STACK MARQUEE ================= */}
       <section
         aria-label="Technology stack"
-        className="marquee-container relative w-full border-y border-white/[0.07] bg-white/[0.015] py-5"
+        className="marquee-container relative w-full border-y border-white/[0.07] bg-white/[0.015] py-4 sm:py-5"
       >
         <div className="page-shell">
           <div className="marquee-mask w-full overflow-hidden">
@@ -245,17 +270,17 @@ export default function Home() {
                 <div
                   key={copy}
                   aria-hidden={copy === 1}
-                  className="flex shrink-0 items-center gap-10 pr-10"
+                  className="flex shrink-0 items-center gap-6 pr-6 sm:gap-10 sm:pr-10"
                 >
                   {stack.map((tech) => (
                     <div
                       key={`${copy}-${tech}`}
-                      className="flex items-center gap-10"
+                      className="flex items-center gap-6 sm:gap-10"
                     >
-                      <span className="font-tech-mono text-xs uppercase tracking-[0.18em] text-white/60 transition hover:text-[#38e8ff] sm:text-[13px]">
+                      <span className="font-tech-mono text-[11px] uppercase tracking-[0.16em] text-white/60 transition hover:text-[#38e8ff] sm:text-[13px] sm:tracking-[0.18em]">
                         {tech}
                       </span>
-                      <span className="h-1 w-1 rounded-full bg-[#38e8ff]/45" />
+                      <span className="h-1 w-1 shrink-0 rounded-full bg-[#38e8ff]/45" />
                     </div>
                   ))}
                 </div>
@@ -266,21 +291,21 @@ export default function Home() {
       </section>
 
       {/* ================= SERVICES (CLEAN BENTO) ================= */}
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-20 lg:py-28">
         <div className="page-shell">
           <AnimatedSection>
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
               <div>
-                <p className="mb-3 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff]">
+                <p className="mb-2.5 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff] sm:mb-3">
                   [01] // CAPABILITIES
                 </p>
-                <h2 className="text-gradient max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+                <h2 className="text-gradient max-w-2xl text-[1.75rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
                   Built to fit your business, not a template.
                 </h2>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-[#38e8ff]"
+                className="inline-flex w-fit items-center gap-2 py-1 text-sm text-white/75 transition hover:text-[#38e8ff]"
               >
                 All services
                 <ArrowRight className="h-4 w-4" />
@@ -288,73 +313,26 @@ export default function Home() {
             </div>
           </AnimatedSection>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-12">
-            {services.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <AnimatedSection
-                  key={s.title}
-                  delay={i * 0.08}
-                  className={s.span}
-                >
-                  <div className="glass-card group flex h-full flex-col justify-between p-7 sm:p-9">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.045] to-transparent"
-                    />
-
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-[#38e8ff] transition duration-300 group-hover:border-[#38e8ff]/35 group-hover:bg-[#38e8ff]/10">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="font-tech-mono text-[10px] tracking-[0.16em] text-white/35">
-                          {s.code}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-6 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                        {s.title}
-                      </h3>
-                      <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#9cb0c4] sm:text-[15px]">
-                        {s.desc}
-                      </p>
-                    </div>
-
-                    <div className="relative z-10 mt-8 flex flex-wrap gap-2 border-t border-white/[0.07] pt-5">
-                      {s.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-white/[0.09] bg-white/[0.03] px-3 py-1 font-tech-mono text-[11px] text-white/65"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </AnimatedSection>
-              );
-            })}
-          </div>
+          <ServicesGrid services={services} />
         </div>
       </section>
 
       {/* ================= PRICING (FROSTED OBSIDIAN GLASS) ================= */}
-      <section className="relative border-t border-white/[0.07] py-20 sm:py-28">
+      <section className="relative border-t border-white/[0.07] py-14 sm:py-20 lg:py-28">
         <div className="page-shell">
           <AnimatedSection>
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
               <div>
-                <p className="mb-3 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff]">
+                <p className="mb-2.5 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff] sm:mb-3">
                   [02] // PRICING
                 </p>
-                <h2 className="text-gradient max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+                <h2 className="text-gradient max-w-2xl text-[1.75rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
                   Clear scope and pricing from day one.
                 </h2>
               </div>
               <Link
                 href="/packages"
-                className="inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-[#38e8ff]"
+                className="inline-flex w-fit items-center gap-2 py-1 text-sm text-white/75 transition hover:text-[#38e8ff]"
               >
                 Compare all features
                 <ArrowRight className="h-4 w-4" />
@@ -362,120 +340,33 @@ export default function Home() {
             </div>
           </AnimatedSection>
 
-          <div className="relative mt-14">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-6 inset-x-4 z-0 h-44 overflow-visible"
-            >
-              <div className="absolute top-2 left-[10%] h-28 w-56 rounded-full bg-white/18 blur-[48px]" />
-              <div className="absolute -top-2 left-1/2 h-32 w-80 -translate-x-1/2 rounded-full bg-[#dff8ff]/24 blur-[52px]" />
-              <div className="absolute top-2 right-[10%] h-28 w-56 rounded-full bg-[#38e8ff]/18 blur-[48px]" />
-            </div>
-
-            <div className="relative z-10 grid gap-6 lg:grid-cols-3">
-              {packages.map((pkg, i) => (
-                <AnimatedSection key={pkg.name} delay={i * 0.08}>
-                  <div
-                    className={`glass-pricing-card flex h-full flex-col justify-between p-7 sm:p-9 ${
-                      pkg.highlight ? "border-white/20" : ""
-                    }`}
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent"
-                    />
-
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-white/75">
-                          {pkg.code}
-                        </span>
-                        {pkg.highlight && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/[0.08] px-2.5 py-0.5 font-tech-mono text-[10px] uppercase tracking-wider text-white/90">
-                            <Sparkles className="h-3 w-3 text-[#38e8ff]" />
-                            Popular
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="mt-4 flex items-baseline gap-2">
-                        <span className="text-4xl font-semibold tracking-tight text-white sm:text-[2.85rem]">
-                          {pkg.priceMain}
-                        </span>
-                        <span className="text-base font-normal text-white/40">
-                          / {pkg.priceSuffix}
-                        </span>
-                      </div>
-
-                      <div className="my-7 h-px w-full bg-white/[0.08]" />
-
-                      <p className="mb-5 text-xs font-medium text-white/80">
-                        {pkg.target}
-                      </p>
-
-                      <ul className="space-y-4">
-                        {pkg.features.map((f) => (
-                          <li
-                            key={f.label}
-                            className="flex items-start gap-3.5"
-                          >
-                            <span className="check-circle mt-0.5">
-                              <Check className="h-3 w-3 stroke-[2.4]" />
-                            </span>
-                            <div>
-                              <div className="text-sm font-medium text-white/90">
-                                {f.label}
-                              </div>
-                              <p className="mt-0.5 text-xs leading-relaxed text-white/55">
-                                {f.desc}
-                              </p>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="relative z-10 mt-10">
-                      <Link
-                        href="/contact"
-                        className={`w-full py-3.5 text-sm ${
-                          pkg.highlight ? "btn-primary" : "btn-glass"
-                        }`}
-                      >
-                        {pkg.cta}
-                      </Link>
-                    </div>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
+          <PackagesGrid packages={packages} />
         </div>
       </section>
 
       {/* ================= PIPELINE ================= */}
-      <section className="border-t border-white/[0.07] py-20 sm:py-28">
+      <section className="border-t border-white/[0.07] py-14 sm:py-20 lg:py-28">
         <div className="page-shell">
           <AnimatedSection>
-            <p className="mb-3 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff]">
+            <p className="mb-2.5 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff] sm:mb-3">
               [03] // PROCESS
             </p>
-            <h2 className="text-gradient max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="text-gradient max-w-2xl text-[1.75rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
               A predictable path from kickoff to launch.
             </h2>
           </AnimatedSection>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {steps.map((step, i) => (
               <AnimatedSection key={step.n} delay={i * 0.08}>
-                <div className="glass-card flex h-full flex-col justify-between p-7">
+                <div className="glass-card flex h-full flex-col justify-between p-5 sm:p-7">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.045] to-transparent"
                   />
 
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] font-tech-mono text-xs font-semibold text-[#38e8ff]">
                         {step.n}
                       </span>
@@ -484,7 +375,7 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <h3 className="mt-6 text-lg font-semibold text-white">
+                    <h3 className="mt-5 text-base font-semibold text-white sm:mt-6 sm:text-lg">
                       {step.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#9cb0c4]">
@@ -492,7 +383,7 @@ export default function Home() {
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-7 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.07]">
+                  <div className="relative z-10 mt-6 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.07] sm:mt-7">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-[#38e8ff] to-[#3d7bff]"
                       style={{ width: `${(i + 1) * 25}%` }}
@@ -506,28 +397,28 @@ export default function Home() {
       </section>
 
       {/* ================= TESTIMONIALS ================= */}
-      <section className="border-t border-white/[0.07] py-20 sm:py-28">
+      <section className="border-t border-white/[0.07] py-14 sm:py-20 lg:py-28">
         <div className="page-shell">
           <AnimatedSection>
-            <p className="mb-3 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff]">
+            <p className="mb-2.5 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff] sm:mb-3">
               [04] // CLIENT LOGS
             </p>
-            <h2 className="text-gradient max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="text-gradient max-w-2xl text-[1.75rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
               Trusted by founders and growing teams.
             </h2>
           </AnimatedSection>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
               <AnimatedSection key={t.name} delay={i * 0.1}>
-                <figure className="glass-card flex h-full flex-col justify-between p-7 sm:p-8">
+                <figure className="glass-card flex h-full flex-col justify-between p-5 sm:p-7 lg:p-8">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.045] to-transparent"
                   />
 
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-tech-mono text-[10px] uppercase tracking-wider text-[#38e8ff]">
                         {t.metric}
                       </span>
@@ -536,20 +427,22 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <blockquote className="mt-6 text-[15px] leading-relaxed text-white/85 sm:text-base">
+                    <blockquote className="mt-5 text-sm leading-relaxed text-white/85 sm:mt-6 sm:text-base">
                       “{t.quote}”
                     </blockquote>
                   </div>
 
-                  <figcaption className="relative z-10 mt-8 flex items-center gap-3.5 border-t border-white/[0.07] pt-5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-tech-mono text-xs font-semibold text-[#38e8ff]">
+                  <figcaption className="relative z-10 mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-4 sm:mt-8 sm:gap-3.5 sm:pt-5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-tech-mono text-xs font-semibold text-[#38e8ff]">
                       {t.name[0]}
                     </div>
-                    <div>
-                      <div className="text-sm font-medium text-white">
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-medium text-white">
                         {t.name}
                       </div>
-                      <div className="text-xs text-[#8fa3b8]">{t.role}</div>
+                      <div className="truncate text-xs text-[#8fa3b8]">
+                        {t.role}
+                      </div>
                     </div>
                   </figcaption>
                 </figure>
@@ -560,25 +453,25 @@ export default function Home() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="border-t border-white/[0.07] py-20 sm:py-28">
-        <div className="page-shell grid gap-12 md:grid-cols-12">
+      <section className="border-t border-white/[0.07] py-14 sm:py-20 lg:py-28">
+        <div className="page-shell grid gap-8 sm:gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <AnimatedSection>
               <div className="md:sticky md:top-28">
-                <p className="mb-3 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff]">
+                <p className="mb-2.5 font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff] sm:mb-3">
                   [05] // FAQ
                 </p>
-                <h2 className="text-gradient text-3xl font-semibold tracking-tight sm:text-4xl">
+                <h2 className="text-gradient text-[1.75rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl">
                   Common questions, direct answers.
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9cb0c4] sm:text-base">
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#9cb0c4] sm:mt-4 sm:text-base">
                   Everything you need to know about how we scope, build, and
                   support your site.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-4">
+                <div className="mt-5 flex flex-wrap gap-3 sm:mt-6 sm:gap-4">
                   <Link
                     href="/faq"
-                    className="btn-secondary px-5 py-2.5 text-xs sm:text-sm"
+                    className="btn-secondary w-full px-5 py-2.5 text-xs sm:w-auto sm:text-sm"
                   >
                     Read all FAQs
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -591,14 +484,14 @@ export default function Home() {
           <div className="space-y-3 md:col-span-7">
             {faqs.map((faq, i) => (
               <AnimatedSection key={faq.q} delay={i * 0.06}>
-                <details className="glass-card group rounded-2xl px-6 py-5 open:border-white/22 sm:px-7">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-white sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] font-tech-mono text-sm text-[#38e8ff] transition duration-200 group-open:rotate-45 group-open:border-[#38e8ff]/40">
+                <details className="glass-card group rounded-2xl px-4 py-4 open:border-white/22 sm:px-7 sm:py-5">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-3 text-sm font-medium text-white sm:items-center sm:gap-4 sm:text-base">
+                    <span className="leading-snug">{faq.q}</span>
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] font-tech-mono text-sm text-[#38e8ff] transition duration-200 group-open:rotate-45 group-open:border-[#38e8ff]/40 sm:mt-0">
                       +
                     </span>
                   </summary>
-                  <p className="mt-4 border-t border-white/[0.07] pt-4 text-sm leading-relaxed text-[#9cb0c4]">
+                  <p className="mt-3.5 border-t border-white/[0.07] pt-3.5 text-sm leading-relaxed text-[#9cb0c4] sm:mt-4 sm:pt-4">
                     {faq.a}
                   </p>
                 </details>
@@ -609,10 +502,10 @@ export default function Home() {
       </section>
 
       {/* ================= FINAL CTA ================= */}
-      <section className="py-16 pb-24 sm:py-24 sm:pb-32">
+      <section className="py-12 pb-20 sm:py-24 sm:pb-32">
         <div className="page-shell">
           <AnimatedSection>
-            <div className="glass-pricing-card relative overflow-hidden p-8 sm:p-14 lg:p-16">
+            <div className="glass-pricing-card relative overflow-hidden p-6 sm:p-14 lg:p-16">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
@@ -622,34 +515,34 @@ export default function Home() {
                 className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[480px] -translate-x-1/2 rounded-full bg-[#38e8ff]/16 blur-[100px]"
               />
 
-              <div className="relative z-10 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+              <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:gap-8 md:flex-row md:items-end">
                 <div>
                   <p className="font-tech-mono text-[11px] uppercase tracking-[0.18em] text-[#38e8ff]">
                     [06] // START_PROJECT
                   </p>
-                  <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                  <h2 className="mt-3 max-w-xl text-2xl font-semibold leading-[1.15] tracking-tight text-white sm:mt-4 sm:text-5xl">
                     Have an idea?
                     <span className="cursor-blink" />
                     <br />
                     Let’s build it properly.
                   </h2>
-                  <p className="mt-4 max-w-md text-sm text-[#9cb0c4] sm:text-base">
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#9cb0c4] sm:mt-4 sm:text-base">
                     Tell us what you are building. We will reply within 24 hours
                     with clear scope, timeline, and next steps.
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3.5">
+                <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                   <Link
                     href="/contact"
-                    className="btn-primary px-7 py-3.5 text-sm sm:text-base"
+                    className="btn-primary w-full px-6 py-3.5 text-sm sm:w-auto sm:px-7 sm:text-base"
                   >
                     Book a 20-min call
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/packages"
-                    className="btn-glass px-6 py-3.5 text-sm sm:text-base"
+                    className="btn-glass w-full px-6 py-3.5 text-sm sm:w-auto sm:text-base"
                   >
                     View packages
                   </Link>
