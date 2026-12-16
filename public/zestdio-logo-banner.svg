@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 160" width="630" height="160" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="630" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040a12" />
+      <stop offset="50%" stop-color="#06111f" />
+      <stop offset="100%" stop-color="#040a12" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0f3956" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#040a12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="630" height="160" fill="url(#bg)" />
+  <rect width="630" height="160" fill="url(#glow)" />
+
+  <!-- Faint background code characters -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#134663" opacity="0.65">
+    <!-- Left cluster -->
+    <text x="18" y="20">D</text>
+    <text x="18" y="42">&amp;</text>
+    <text x="18" y="64">B</text>
+    <text x="18" y="86">]</text>
+    <text x="18" y="108">&lt;</text>
+    <text x="38" y="30">{</text>
+    <text x="38" y="72">A</text>
+    <text x="58" y="48">#</text>
+    <text x="58" y="92">}</text>
+    <text x="76" y="24">A</text>
+    <text x="76" y="65">F</text>
+    <text x="76" y="118">[</text>
+    <text x="96" y="82">F</text>
+    <text x="116" y="16">D</text>
+    <text x="126" y="136">F</text>
+    <text x="168" y="134">&lt;</text>
+    <text x="192" y="140">%</text>
+    <text x="214" y="138">/</text>
+    <text x="246" y="146">{</text>
+    <text x="280" y="148">C</text>
+    <text x="300" y="136">&lt;</text>
+    <text x="334" y="18">{</text>
+    <text x="348" y="142">S</text>
+    <text x="375" y="24">D</text>
+    <text x="382" y="146">{</text>
+    <text x="408" y="26">]</text>
+    <text x="408" y="72">B</text>
+    <text x="408" y="102">F</text>
+    <text x="408" y="128">1</text>
+    <text x="438" y="14">A</text>
+    <text x="458" y="16">}</text>
+    <text x="472" y="72">C</text>
+    <text x="472" y="104">1</text>
+    <text x="490" y="10">&amp;</text>
+    <text x="512" y="14">D</text>
+    <text x="518" y="10">B</text>
+    <text x="558" y="18">}</text>
+    <text x="590" y="22">B</text>
+    <text x="590" y="64">B</text>
+    <text x="590" y="88">*</text>
+    <text x="590" y="112">[</text>
+    <text x="606" y="44">]</text>
+    <text x="606" y="96">E</text>
+    <text x="606" y="124">}</text>
+    <text x="616" y="142">&gt;</text>
+    <text x="560" y="146">C</text>
+    <text x="526" y="144">A</text>
+    <text x="498" y="142">E</text>
+    <text x="458" y="136">&lt;</text>
+    <text x="426" y="140">&gt;</text>
+    <text x="372" y="134">%</text>
+    <text x="362" y="116">F</text>
+    <text x="362" y="98">A</text>
+    <text x="372" y="80">F</text>
+    <text x="362" y="54">}</text>
+    <text x="350" y="70">B</text>
+    <text x="340" y="60">&lt;</text>
+    <text x="322" y="42">F</text>
+    <text x="306" y="16">C</text>
+    <text x="292" y="24">1</text>
+    <text x="212" y="20">{</text>
+    <text x="222" y="30">B</text>
+    <text x="204" y="12">A</text>
+    <text x="164" y="14">D</text>
+    <text x="160" y="34">{</text>
+  </g>
+
+  <!-- EXACT ZESTDIO WORDMARK -->
+  <g fill="#ffffff">
+    <!-- Z -->
+    <path d="M113 39 H179 V52.5 L140.5 104.5 H179 V119 H113 V105.5 L151.5 53.5 H113 Z" />
+
+    <!-- E (three horizontal bars, no left spine) -->
+    <rect x="185" y="39" width="57" height="15" />
+    <rect x="185" y="71.5" width="48" height="15" />
+    <rect x="185" y="104" width="57" height="15" />
+
+    <!-- S -->
+    <path d="M311 38.5 H282 C259 38.5 246 48.5 246 63 C246 75 256 82.5 273 85.5 L287 88.5 C294 90 297 93 297 96.5 C297 101.5 292 103.5 283 103.5 H246 V119 H285 C303 119 313 109.5 313 95 C313 82 303 75 286 71.5 L272 68.5 C265 67 262 64 262 60.5 C262 56.5 266 54 274 54 H311 Z" />
+
+    <!-- T -->
+    <path d="M318 39 H383 V54 H358.5 V119 H342.5 V54 H318 Z" />
+
+    <!-- D -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M391 39 H418 C444 39 462 55 462 79 C462 103 444 119 418 119 H391 V39 Z M407 54.5 V103.5 H416 C433 103.5 446 94 446 79 C446 64 433 54.5 416 54.5 H407 Z" />
+
+    <!-- I -->
+    <rect x="471" y="39" width="16" height="80" />
+
+    <!-- O -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M532.5 37.5 C555.5 37.5 573 55 573 79 C573 103 555.5 120.5 532.5 120.5 C509.5 120.5 492 103 492 79 C492 55 509.5 37.5 532.5 37.5 Z M532.5 53.5 C518 53.5 508 64 508 79 C508 94 518 104.5 532.5 104.5 C547 104.5 557 94 557 79 C557 64 547 53.5 532.5 53.5 Z" />
+  </g>
+</svg>
